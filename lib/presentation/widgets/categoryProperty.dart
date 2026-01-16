@@ -28,9 +28,7 @@ class PropertyCard extends StatelessWidget {
                   top: Radius.circular(20),
                 ),
                 child: Image.network(
-                  'https://images.unsplash.com/photo-1506905925346-21bda4d32df4',
-                  height: 190,
-                  width: double.infinity,
+                  "https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?q=80&w=1000&auto=format&fit=crop",
                   fit: BoxFit.cover,
                 ),
               ),
