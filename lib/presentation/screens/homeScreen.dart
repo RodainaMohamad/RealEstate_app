@@ -23,8 +23,6 @@ class _HomeScreenState extends State<HomeScreen>
       vsync: this,
       duration: const Duration(milliseconds: 400),
     );
-
-
   }
 
   @override
@@ -36,9 +34,7 @@ class _HomeScreenState extends State<HomeScreen>
   void _goToAddProperty() {
     Navigator.push(
       context,
-      MaterialPageRoute(
-        builder: (_) => const CategoryScreen(),
-      ),
+      MaterialPageRoute(builder: (_) => const CategoryScreen()),
     );
   }
 
@@ -50,52 +46,49 @@ class _HomeScreenState extends State<HomeScreen>
           children: [
             Padding(
               padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
-              child:SizedBox(
-  height: 44,
-  child: ListView(
-    scrollDirection: Axis.horizontal,
-    padding: const EdgeInsets.symmetric(horizontal: 16),
-    children: const [
-      CategoryTab(
-        title: AppStrings.apartments,
-        icon: Icons.apartment,
-        isSelected: true,
-      ),
-      SizedBox(width: 10),
-      CategoryTab(
-        title: AppStrings.villas,
-        icon: Icons.home_work,
-      ),
-      SizedBox(width: 10),
-      CategoryTab(
-        title: AppStrings.commercial,
-        icon: Icons.business,
-      ),
-      SizedBox(width: 10),
-      CategoryTab(
-        title: AppStrings.land,
-        icon: Icons.landscape,
-      ),
-    ],
-  ),
-),
+              child: SizedBox(
+                height: 44,
+                child: ListView(
+                  scrollDirection: Axis.horizontal,
+                  padding: const EdgeInsets.symmetric(horizontal: 16),
+                  children: const [
+                    CategoryTab(
+                      title: AppStrings.apartments,
+                      icon: Icons.apartment,
+                      isSelected: true,
+                    ),
+                    SizedBox(width: 10),
+                    CategoryTab(
+                      title: AppStrings.villas,
+                      icon: Icons.home_work,
+                    ),
+                    SizedBox(width: 10),
+                    CategoryTab(
+                      title: AppStrings.commercial,
+                      icon: Icons.business,
+                    ),
+                    SizedBox(width: 10),
+                    CategoryTab(title: AppStrings.land, icon: Icons.landscape),
+                  ],
+                ),
+              ),
             ),
             const SizedBox(height: 16),
             Expanded(
-  child: ListView(
-    padding: const EdgeInsets.symmetric(horizontal: 16),
-    children: const [
-      Text(
-        "أحدث العقارات",
-        style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
-      ),
-      SizedBox(height: 12),
-      PropertyCard(),
-      SizedBox(height: 16),
-      PropertyCard(),
-    ],
-  ),
-),
+              child: ListView(
+                padding: const EdgeInsets.symmetric(horizontal: 16),
+                children: const [
+                  Text(
+                    "أحدث العقارات",
+                    style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
+                  ),
+                  SizedBox(height: 12),
+                  PropertyCard(),
+                  SizedBox(height: 16),
+                  PropertyCard(),
+                ],
+              ),
+            ),
           ],
         ),
       ),
@@ -110,7 +103,7 @@ class _HomeScreenState extends State<HomeScreen>
             children: [
               _buildNavItem(Icons.person, AppStrings.account),
               _buildNavItem(Icons.chat, AppStrings.chats),
-              const SizedBox(width: 60), 
+              const SizedBox(width: 60),
               _buildNavItem(Icons.favorite_border, AppStrings.favorites),
               _buildNavItem(Icons.grid_view, AppStrings.ads),
             ],
@@ -118,9 +111,7 @@ class _HomeScreenState extends State<HomeScreen>
         ),
       ),
 
-
-      floatingActionButtonLocation:
-          FloatingActionButtonLocation.centerDocked,
+      floatingActionButtonLocation: FloatingActionButtonLocation.centerDocked,
 
       floatingActionButton: FloatingActionButton(
         backgroundColor: AppColors.primary,
