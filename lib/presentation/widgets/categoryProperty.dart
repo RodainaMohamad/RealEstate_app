@@ -21,28 +21,29 @@ class PropertyCard extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-         Stack(
-  children: [
-    ClipRRect(
-      borderRadius: const BorderRadius.vertical(top: Radius.circular(20)),
-      child: Image.network(
-        'https://images.unsplash.com/photo-1506905925346-21bda4d32df4',
-        height: 190,
-        width: double.infinity,
-        fit: BoxFit.cover,
-      ),
-    ),
-    Positioned(
-      top: 12,
-      right: 12,
-      child: CircleAvatar(
-        backgroundColor: Colors.white,
-        child: Icon(Icons.favorite_border, color: Colors.red),
-      ),
-    ),
-  ],
-),
-
+          Stack(
+            children: [
+              ClipRRect(
+                borderRadius: const BorderRadius.vertical(
+                  top: Radius.circular(20),
+                ),
+                child: Image.network(
+                  'https://images.unsplash.com/photo-1506905925346-21bda4d32df4',
+                  height: 190,
+                  width: double.infinity,
+                  fit: BoxFit.cover,
+                ),
+              ),
+              Positioned(
+                top: 12,
+                right: 12,
+                child: CircleAvatar(
+                  backgroundColor: Colors.white,
+                  child: Icon(Icons.favorite_border, color: Colors.red),
+                ),
+              ),
+            ],
+          ),
 
           Padding(
             padding: const EdgeInsets.all(14),
@@ -59,10 +60,7 @@ class PropertyCard extends StatelessWidget {
                 const SizedBox(height: 6),
                 const Text(
                   "test2005",
-                  style: TextStyle(
-                    fontSize: 18,
-                    fontWeight: FontWeight.bold,
-                  ),
+                  style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
                 ),
                 const SizedBox(height: 10),
 
@@ -81,13 +79,13 @@ class PropertyCard extends StatelessWidget {
                       ],
                     ),
                     Text(
-  "\$5,000",
-  style: TextStyle(
-    fontSize: 20,
-    fontWeight: FontWeight.bold,
-    color: AppColors.primary,
-  ),
-),
+                      "\$5,000",
+                      style: TextStyle(
+                        fontSize: 20,
+                        fontWeight: FontWeight.bold,
+                        color: AppColors.primary,
+                      ),
+                    ),
                   ],
                 ),
               ],
