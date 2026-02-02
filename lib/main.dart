@@ -9,9 +9,9 @@ void main() {
 }
 
 //task_5 :
-// 1- redo the same app with mockup data and controllers architecture + ai + toggle eng/arabic
+// 1- redo the same app with mockup data and controllers architecture + ai + toggle eng/arabic<done👍>
 
-// 2- 1st screen ux project female app: 
+// 2- 1st screen ux project female app: <done👍>
 // login _ input data
 // home screen _ show data ui + trackers with emojis 
 // method to calculate the period 
