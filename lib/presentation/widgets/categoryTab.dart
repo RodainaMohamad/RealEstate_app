@@ -5,18 +5,20 @@ class CategoryTab extends StatelessWidget {
   final String title;
   final IconData icon;
   final bool isSelected;
+  final VoidCallback? onTap;
 
   const CategoryTab({
     super.key,
     required this.title,
     required this.icon,
     this.isSelected = false,
+    this.onTap,
   });
 
   @override
   Widget build(BuildContext context) {
     return GestureDetector(
-      onTap: (){},
+      onTap: onTap,
       child: AnimatedContainer(
         duration: const Duration(milliseconds: 250),
         padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),

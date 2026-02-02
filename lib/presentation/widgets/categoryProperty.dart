@@ -1,11 +1,23 @@
+import 'package:eqarat/data/models/property_model.dart';
+import 'package:eqarat/localization/app_localizations.dart';
 import 'package:eqarat/presentation/constants/color.dart';
 import 'package:flutter/material.dart';
 
 class PropertyCard extends StatelessWidget {
-  const PropertyCard({super.key});
+  final Property property;
+
+  const PropertyCard({super.key, required this.property});
+
+  String _formatPrice(int value) {
+    return value
+        .toString()
+        .replaceAllMapped(RegExp(r'(\d)(?=(\d{3})+(?!\d))'), (m) => '${m[1]},');
+  }
 
   @override
   Widget build(BuildContext context) {
+    final t = AppLocalizations.of(context);
+    final isArabic = Localizations.localeOf(context).languageCode == 'ar';
     return Container(
       decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(20),
@@ -28,13 +40,13 @@ class PropertyCard extends StatelessWidget {
                   top: Radius.circular(20),
                 ),
                 child: Image.network(
-                  "https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?q=80&w=1000&auto=format&fit=crop",
+                  property.imageUrl,
                   fit: BoxFit.cover,
                 ),
               ),
-              Positioned(
+              PositionedDirectional(
                 top: 12,
-                right: 12,
+                end: 12,
                 child: CircleAvatar(
                   backgroundColor: Colors.white,
                   child: Icon(Icons.favorite_border, color: Colors.red),
@@ -42,42 +54,40 @@ class PropertyCard extends StatelessWidget {
               ),
             ],
           ),
-
           Padding(
             padding: const EdgeInsets.all(14),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  "شقة · دفتار الشمالية",
+                  "${t.t(property.category)} · ${isArabic ? (property.locationAr ?? property.location) : property.location}",
                   style: TextStyle(
                     color: AppColors.textSecondary,
                     fontSize: 13,
                   ),
                 ),
                 const SizedBox(height: 6),
-                const Text(
-                  "test2005",
+                Text(
+                  isArabic ? (property.titleAr ?? property.title) : property.title,
                   style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
                 ),
                 const SizedBox(height: 10),
-
                 Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
                     Row(
-                      children: const [
-                        Icon(Icons.bed, size: 18),
-                        SizedBox(width: 4),
-                        Text("4"),
-                        SizedBox(width: 16),
-                        Icon(Icons.square_foot, size: 18),
-                        SizedBox(width: 4),
-                        Text("50 م²"),
+                      children: [
+                        const Icon(Icons.bed, size: 18),
+                        const SizedBox(width: 4),
+                        Text("${property.bedrooms}"),
+                        const SizedBox(width: 16),
+                        const Icon(Icons.square_foot, size: 18),
+                        const SizedBox(width: 4),
+                        Text("${property.areaSqm} m²"),
                       ],
                     ),
                     Text(
-                      "\$5,000",
+                      "\$${_formatPrice(property.priceUsd)}",
                       style: TextStyle(
                         fontSize: 20,
                         fontWeight: FontWeight.bold,

@@ -1,0 +1,17 @@
+const Map<String, String> stringsAr = {
+  'apartments': 'شقق',
+  'apartment': 'شقة',
+  'villas': 'فلل',
+  'villa': 'فيلا',
+  'commercial': 'عقار تجاري',
+  'land': 'أراضٍ',
+  'account': 'حسابي',
+  'chats': 'محادثاتك',
+  'favorites': 'مفضلاتك',
+  'ads': 'الإعلانات',
+  'latest_properties': 'أحدث العقارات',
+  'choose_property_type': 'اختر نوع العقار',
+  'language': 'اللغة',
+  'arabic': 'العربية',
+  'english': 'الإنجليزية',
+};

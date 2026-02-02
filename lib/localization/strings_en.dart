@@ -1,0 +1,17 @@
+const Map<String, String> stringsEn = {
+  'apartments': 'Apartments',
+  'apartment': 'Apartment',
+  'villas': 'Villas',
+  'villa': 'Villa',
+  'commercial': 'Commercial',
+  'land': 'Land',
+  'account': 'Account',
+  'chats': 'Chats',
+  'favorites': 'Favorites',
+  'ads': 'Ads',
+  'latest_properties': 'Latest Properties',
+  'choose_property_type': 'Choose property type',
+  'language': 'Language',
+  'arabic': 'Arabic',
+  'english': 'English',
+};

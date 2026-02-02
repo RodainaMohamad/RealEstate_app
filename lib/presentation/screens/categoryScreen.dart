@@ -1,3 +1,4 @@
+import 'package:eqarat/localization/app_localizations.dart';
 import 'package:eqarat/presentation/widgets/PropertyTypeCard.dart';
 import 'package:flutter/material.dart';
 
@@ -8,7 +9,7 @@ class CategoryScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: const Text("اختر نوع العقار"),
+        title: Text(AppLocalizations.of(context).t('choose_property_type')),
         centerTitle: true,
       ),
       body: ListView(
