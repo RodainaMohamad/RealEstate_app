@@ -1,7 +1,8 @@
 import 'package:eqarat/data/mock/mock_properties.dart';
 import 'package:eqarat/data/models/property_model.dart';
+import 'package:get/get.dart';
 
-class HomeController {
+class HomeController extends GetxController {
   final List<String> categories = const [
     'apartment',
     'villa',
@@ -9,18 +10,16 @@ class HomeController {
     'land',
   ];
 
-  int selectedIndex = 0;
+  var selectedIndex = 0.obs;
 
-  String get selectedCategory => categories[selectedIndex];
+  String get selectedCategory => categories[selectedIndex.value];
 
   List<Property> get filteredProperties {
-    return mockProperties
-        .where((p) => p.category == selectedCategory)
-        .toList();
+    return mockProperties.where((p) => p.category == selectedCategory).toList();
   }
 
   void selectCategory(int index) {
     if (index < 0 || index >= categories.length) return;
-    selectedIndex = index;
+    selectedIndex.value = index;
   }
 }

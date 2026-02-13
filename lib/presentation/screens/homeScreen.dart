@@ -1,40 +1,18 @@
 import 'package:eqarat/controllers/home_controller.dart';
+import 'package:eqarat/controllers/language_controller.dart';
 import 'package:eqarat/localization/app_localizations.dart';
-import 'package:eqarat/localization/locale_controller.dart';
+import 'package:get/get.dart';
 import 'package:eqarat/presentation/constants/color.dart';
 import 'package:eqarat/presentation/screens/categoryScreen.dart';
 import 'package:eqarat/presentation/widgets/categoryProperty.dart';
 import 'package:eqarat/presentation/widgets/categoryTab.dart' show CategoryTab;
 import 'package:flutter/material.dart';
 
-class HomeScreen extends StatefulWidget {
+class HomeScreen extends StatelessWidget {
   const HomeScreen({super.key});
 
-  @override
-  State<HomeScreen> createState() => _HomeScreenState();
-}
-
-class _HomeScreenState extends State<HomeScreen>
-    with SingleTickerProviderStateMixin {
-  late AnimationController _animationController;
-  final HomeController _controller = HomeController();
-
-  @override
-  void initState() {
-    super.initState();
-    _animationController = AnimationController(
-      vsync: this,
-      duration: const Duration(milliseconds: 400),
-    );
-  }
-
-  @override
-  void dispose() {
-    _animationController.dispose();
-    super.dispose();
-  }
-
-  void _goToAddProperty() {
+  void _goToAddProperty(BuildContext context) {
+    //Get.push();
     Navigator.push(
       context,
       MaterialPageRoute(builder: (_) => const CategoryScreen()),
@@ -44,13 +22,15 @@ class _HomeScreenState extends State<HomeScreen>
   @override
   Widget build(BuildContext context) {
     final t = AppLocalizations.of(context);
+    final HomeController controller = Get.find();
+    final LanguageController languageController = Get.find();
+
     final categories = [
       {'key': 'apartments', 'icon': Icons.apartment},
       {'key': 'villas', 'icon': Icons.home_work},
       {'key': 'commercial', 'icon': Icons.business},
       {'key': 'land', 'icon': Icons.landscape},
     ];
-    final properties = _controller.filteredProperties;
 
     return Scaffold(
       body: SafeArea(
@@ -67,15 +47,15 @@ class _HomeScreenState extends State<HomeScreen>
                     final item = categories[index];
                     return Padding(
                       padding: const EdgeInsetsDirectional.only(end: 10),
-                      child: CategoryTab(
-                        title: t.t(item['key'] as String),
-                        icon: item['icon'] as IconData,
-                        isSelected: _controller.selectedIndex == index,
-                        onTap: () {
-                          setState(() {
-                            _controller.selectCategory(index);
-                          });
-                        },
+                      child: Obx(
+                        () => CategoryTab(
+                          title: t.t(item['key'] as String),
+                          icon: item['icon'] as IconData,
+                          isSelected: controller.selectedIndex.value == index,
+                          onTap: () {
+                            controller.selectCategory(index);
+                          },
+                        ),
                       ),
                     );
                   }),
@@ -102,10 +82,8 @@ class _HomeScreenState extends State<HomeScreen>
                         style: TextStyle(color: AppColors.textSecondary),
                       ),
                       Switch(
-                        value: LocaleController
-                                .localeNotifier.value.languageCode ==
-                            'ar',
-                        onChanged: (_) => LocaleController.toggle(),
+                        value: Get.locale?.languageCode == 'ar',
+                        onChanged: (_) => languageController.toggleLanguage(),
                       ),
                       Text(
                         t.t('arabic'),
@@ -120,22 +98,26 @@ class _HomeScreenState extends State<HomeScreen>
               //listview is preferrable than for loop in performance it shows elements as scrolled
               //pagination is how to show the data (architecture)
               //code feedback tomorrow don't forget
-              child: ListView.builder(
-                padding: const EdgeInsets.symmetric(horizontal: 16),
-                itemCount: properties.length,
-                itemBuilder: (context, index) {
-                  final property = properties[index];
-                  return Padding(
-                    padding: const EdgeInsets.only(bottom: 16),
-                    child: PropertyCard(property: property),
-                  );
-                },
-              ),
+              child: Obx(() {
+                final properties = controller.filteredProperties;
+                return ListView.builder(
+                  padding: const EdgeInsets.symmetric(horizontal: 16),
+                  itemCount: properties.length,
+                  itemBuilder: (context, index) {
+                    final property = properties[index];
+                    return Padding(
+                      padding: const EdgeInsets.only(bottom: 16),
+                      child: PropertyCard(property: property),
+                    );
+                  },
+                );
+              }),
             ),
           ],
         ),
       ),
       bottomNavigationBar: BottomAppBar(
+        //don't make it static=task!!!!!
         shape: const CircularNotchedRectangle(),
         notchMargin: 8,
         child: Padding(
@@ -156,7 +138,7 @@ class _HomeScreenState extends State<HomeScreen>
       floatingActionButton: FloatingActionButton(
         backgroundColor: AppColors.primary,
         elevation: 6,
-        onPressed: _goToAddProperty,
+        onPressed: () => _goToAddProperty(context),
         child: const Icon(Icons.add, size: 30),
       ),
     );

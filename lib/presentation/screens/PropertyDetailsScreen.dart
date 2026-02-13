@@ -25,6 +25,9 @@ class _AddPropertyFlowScreenState extends State<AddPropertyFlowScreen> {
   final PageController _pageController = PageController();
   int currentStep = 0;
 
+//we use getx to no use setstate , to sum up use getx!!!!!
+//improve the performance and use getx more often 
+
   void nextStep() {
     if (currentStep < 2) {
       setState(() => currentStep++);
